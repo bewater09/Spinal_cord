@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Грыжи МПД — Клиническое Исследование</title>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#050810;--bg2:#080d1a;--glass:rgba(255,255,255,.04);--glass2:rgba(255,255,255,.08);
+ --border:rgba(255,255,255,.08);--border2:rgba(255,255,255,.14);
+ --blue:#3b82f6;--indigo:#6366f1;--violet:#8b5cf6;--cyan:#06b6d4;--teal:#14b8a6;--rose:#f43f5e;--amber:#f59e0b;
+ --text:#f0f4ff;--text2:rgba(240,244,255,.6);--text3:rgba(240,244,255,.35);--r:18px;--r2:24px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Onest',sans-serif;background:var(--bg);color:var(--text)}
+.container{max-width:1100px;margin:auto;padding:20px}
+h1{text-align:center;margin:40px 0}
+.card{background:var(--glass);border:1px solid var(--border);border-radius:var(--r);padding:16px;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.badge{font-size:12px;padding:4px 8px;border-radius:8px}
+.high{background:rgba(244,63,94,.2);color:#fda4af}
+.ok{background:rgba(20,184,166,.2);color:#5eead4}
+button{padding:10px 16px;border-radius:10px;border:none;background:var(--indigo);color:#fff;cursor:pointer}
+</style>
+</head>
+<body>
+
+<h1>Грыжи МПД — Анализ 20 пациентов</h1>
+
+<div class="container">
+<div class="grid" id="grid"></div>
+</div>
+
+<script>
+const patients = [
+{name:"Эркаева Шохида",age:55,gender:"Female",location:"Cervical + Lumbar",size:"4,7"},
+{name:"Хидиров Дониёр",age:45,gender:"Male",location:"Lumbar",size:"7,13"},
+{name:"Далиев Камолдин",age:40,gender:"Male",location:"Lumbar",size:"9,7"},
+{name:"Умарова Мадина",age:30,gender:"Female",location:"Lumbar",size:"5"},
+{name:"Дилшодбекова Рахима",age:37,gender:"Female",location:"Lumbar",size:"5"},
+{name:"Хайдарова Фотима",age:57,gender:"Female",location:"Lumbar",size:"5,7,8,7"},
+{name:"Ахмаджонов Музаффар",age:32,gender:"Male",location:"Lumbar",size:"4,9"},
+{name:"Хайруллаева Шарофат",age:73,gender:"Female",location:"Cervical",size:"5"},
+{name:"Маматкулова Одина",age:64,gender:"Female",location:"Lumbar",size:"10"},
+{name:"Хужамова Хадича",age:66,gender:"Female",location:"Lumbar",size:"8"},
+{name:"Рахимова Оминахон",age:51,gender:"Female",location:"Cervical",size:"6"},
+{name:"Хошимов Хайитбой",age:64,gender:"Male",location:"Lumbar",size:"8,11"},
+{name:"Фармонов Адхамжон",age:66,gender:"Male",location:"Lumbar",size:"9"},
+{name:"Исломова Мухаббатхон",age:69,gender:"Female",location:"Lumbar",size:"3,8"},
+{name:"Дусматова Жумагул",age:50,gender:"Female",location:"Lumbar",size:"12"},
+{name:"Махмудова Кундузхон",age:57,gender:"Female",location:"Cervical",size:"4"},
+{name:"Мадрахимова Нафиса",age:30,gender:"Female",location:"Lumbar",size:"3"},
+{name:"Азамова Тохида",age:64,gender:"Female",location:"Lumbar",size:"6,8"},
+{name:"Мамасолиева Мурувват",age:50,gender:"Female",location:"Cervical",size:"3"},
+{name:"Каххоров Маруфжон",age:35,gender:"Male",location:"Lumbar",size:"5,8"}
+];
+
+patients.forEach(p=>{
+ const sizes=p.size.split(',').map(x=>+x);
+ p.max=Math.max(...sizes);
+ p.risk=p.max>10;
+});
+
+const grid=document.getElementById('grid');
+
+patients.forEach(p=>{
+ const el=document.createElement('div');
+ el.className='card';
+ el.innerHTML=`
+ <b>${p.name}</b><br>
+ ${p.age} лет · ${p.location}<br>
+ Размер: ${p.max} мм<br>
+ <span class="badge ${p.risk?'high':'ok'}">${p.risk?'Высокий риск':'Норма'}</span>
+ `;
+ grid.appendChild(el);
+});
+</script>
+
+</body>
+</html>
